@@ -1,0 +1,12 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+pydantic>=2.7
+pymysql>=1.1
+cryptography>=42
+httpx>=0.27
+pytest>=8
+# FastAPI usa opentelemetry-api internamente. La versión 1.46 cambió la firma de
+# get_logger() y rompe cada petición con un TypeError. Fijamos < 1.46 hasta que
+# FastAPI publique una versión compatible.
+opentelemetry-api<1.46
